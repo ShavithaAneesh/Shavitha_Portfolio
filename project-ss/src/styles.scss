@@ -1,0 +1,60 @@
+:root {
+  --bg: #f7f7fb;
+  --surface: #fff;
+  --ink: #14142b;
+  --muted: #53536b;
+  --line: #e3e3ee;
+  --a1: #6d28d9;
+  --a2: #0891b2;
+  --glow: rgba(109, 40, 217, 0.14);
+  --hd: rgba(247, 247, 251, 0.8);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #12161c;
+  --surface: #1c2330;
+  --ink: #f3f6fb;
+  --muted: #c5cedb;
+  --line: #313a4a;
+  --a1: #8eb4ff;
+  --a2: #5eead4;
+  --glow: rgba(142, 180, 255, 0.2);
+  --hd: rgba(18, 22, 28, 0.86);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c;
+    --surface: #1c2330;
+    --ink: #f3f6fb;
+    --muted: #c5cedb;
+    --line: #313a4a;
+    --a1: #8eb4ff;
+    --a2: #5eead4;
+    --glow: rgba(142, 180, 255, 0.2);
+    --hd: rgba(18, 22, 28, 0.86);
+    color-scheme: dark;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  font-size: 18px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
